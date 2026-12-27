@@ -143,10 +143,10 @@ homebrew_casks:
     homepage: "https://github.com/jsmenzies/fresh"
     binaries:
       - fresh
-    # mise evaluates platform guards only at cask scope.
+    # mise requires a cask-level platform guard and rejects chdir in run steps.
     custom_block: |
       on_macos do
         postflight_steps do
-          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "fresh"], chdir: "."
+          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ `{{staged_path}}` }}/fresh"]
         end
       end
