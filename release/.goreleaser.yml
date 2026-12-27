@@ -143,11 +143,10 @@ homebrew_casks:
     homepage: "https://github.com/jsmenzies/fresh"
     binaries:
       - fresh
-    # GoReleaser's install hook emits Homebrew's deprecated `postflight` stanza.
-    # Use structured steps until GoReleaser supports them directly.
+    # mise evaluates platform guards only at cask scope.
     custom_block: |
-      postflight_steps do
-        on_macos do
+      on_macos do
+        postflight_steps do
           run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "fresh"], chdir: "."
         end
       end
