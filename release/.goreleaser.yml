@@ -147,6 +147,6 @@ homebrew_casks:
     custom_block: |
       on_macos do
         postflight_steps do
-          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/fresh"]
+          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ `{{staged_path}}` }}/fresh"]
         end
       end
