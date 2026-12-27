@@ -25,10 +25,24 @@ Fresh uses [Nerd Fonts](https://www.nerdfonts.com/) to render icons. We specific
 
 ## Installation
 
-### Homebrew (macOS / Linux)
+Choose one installation method for macOS or Linux.
+
+### mise
 
 ```bash
-brew install jsmenzies/tap/fresh
+mise use -g github:jsmenzies/fresh
+```
+
+To try Fresh without adding it to your global config:
+
+```bash
+mise exec github:jsmenzies/fresh -- fresh --version
+```
+
+### Homebrew
+
+```bash
+brew install --cask jsmenzies/tap/fresh
 ```
 
 ### Manual Installation
