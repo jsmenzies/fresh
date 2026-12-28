@@ -114,7 +114,19 @@ release:
 
     ## Installation
 
-    ### macOS / Linux
+    Choose one method for macOS or Linux.
+
+    ### mise
+    ```bash
+    mise use -g github:jsmenzies/fresh@{{.Version}}
+    ```
+
+    ### Homebrew
+    ```bash
+    brew install --cask jsmenzies/tap/fresh
+    ```
+
+    ### Manual
     ```bash
     # Download the appropriate archive for your system
     tar -xzf fresh_{{.Version}}_<os>_<arch>.tar.gz
