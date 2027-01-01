@@ -384,6 +384,13 @@ func (m *Model) applyPullRequestWatchlist(tracked []pullrequests.Snapshot, seed 
 }
 
 func (m *Model) View() string {
+	if len(m.Repositories) == 0 {
+		return m.Content()
+	}
+	return m.Content() + "\n\n" + m.buildFooter() + "\n\n" + RenderLegend(m.ShowLegend)
+}
+
+func (m *Model) Content() string {
 	var s strings.Builder
 	s.WriteString(common.FormatHeader(len(m.Repositories)))
 
@@ -401,13 +408,6 @@ func (m *Model) View() string {
 		ReadySpinner:         m.ReadySpinner.View(),
 	}
 	s.WriteString(GenerateTable(m.Repositories, m.Cursor, m.layout, runtime))
-	s.WriteString("\n\n")
-
-	s.WriteString(m.buildFooter())
-
-	legend := RenderLegend(m.ShowLegend)
-	s.WriteString("\n\n")
-	s.WriteString(legend)
 
 	return s.String()
 }

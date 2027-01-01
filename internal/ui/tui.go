@@ -26,6 +26,7 @@ type MainModel struct {
 	pullRequestCache map[string][]domain.PullRequestDetails
 	notifier         *notifications.Notifier
 	width, height    int
+	quitting         bool
 }
 
 func New(scanDir string, notifier ...*notifications.Notifier) *MainModel {
@@ -64,6 +65,7 @@ func (m *MainModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.height = msg.Height
 	case tea.KeyPressMsg:
 		if msg.String() == "ctrl+c" || msg.String() == "q" {
+			m.quitting = true
 			return m, tea.Quit
 		}
 	case scanning.ScanFinishedMsg:
@@ -118,12 +120,20 @@ func (m *MainModel) View() tea.View {
 		if m.listingView == nil {
 			return v
 		}
-		v.SetContent(m.listingView.View())
+		if m.quitting {
+			v.SetContent(m.listingView.Content())
+		} else {
+			v.SetContent(m.listingView.View())
+		}
 	case RepoPRListView:
 		if m.pullRequestsView == nil {
 			return v
 		}
-		v.SetContent(m.pullRequestsView.View())
+		if m.quitting {
+			v.SetContent(m.pullRequestsView.Content())
+		} else {
+			v.SetContent(m.pullRequestsView.View())
+		}
 	}
 	return v
 }
