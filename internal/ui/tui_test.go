@@ -3,6 +3,7 @@ package ui
 import (
 	"fresh/internal/domain"
 	"fresh/internal/ui/views/scanning"
+	"strings"
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
@@ -174,5 +175,28 @@ func TestMainModel_ScanFinishedMsg_WithEmptyRepos(t *testing.T) {
 	}
 	if len(model.listingView.Repositories) != 0 {
 		t.Errorf("repos count = %d, want 0", len(model.listingView.Repositories))
+	}
+}
+
+func TestMainModel_QuitLeavesTableWithoutHotkeysOrLegend(t *testing.T) {
+	t.Parallel()
+
+	m := New(t.TempDir())
+	m.Update(scanning.ScanFinishedMsg{Repos: []domain.Repository{makeTestRepository("repo-a")}})
+	m.Update(tea.KeyPressMsg{Code: '?'})
+
+	running := m.View().Content
+	if !strings.Contains(running, "q quit") || !strings.Contains(running, "Untracked Files") {
+		t.Fatalf("running view should show hotkeys and legend, got:\n%s", running)
+	}
+
+	m.Update(tea.KeyPressMsg{Code: 'q'})
+
+	final := m.View().Content
+	if !strings.Contains(final, "repo-a") {
+		t.Errorf("final view should keep the table, got:\n%s", final)
+	}
+	if strings.Contains(final, "q quit") || strings.Contains(final, "Untracked Files") {
+		t.Errorf("final view should drop hotkeys and legend, got:\n%s", final)
 	}
 }

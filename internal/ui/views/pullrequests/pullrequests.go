@@ -140,6 +140,10 @@ func (m *Model) Update(msg tea.Msg) (*Model, tea.Cmd) {
 }
 
 func (m *Model) View() string {
+	return m.Content() + "\n\n" + m.buildFooter()
+}
+
+func (m *Model) Content() string {
 	var s strings.Builder
 
 	title := fmt.Sprintf("\nPull requests for %s\n", m.Repo.Name)
@@ -149,8 +153,6 @@ func (m *Model) View() string {
 		msg := "Pull requests are currently only supported for GitHub repositories."
 		s.WriteString("\n")
 		s.WriteString(lipgloss.NewStyle().Foreground(common.SubtleGray).Render(msg))
-		s.WriteString("\n\n")
-		s.WriteString(m.buildFooter())
 		return s.String()
 	}
 
@@ -164,8 +166,6 @@ func (m *Model) View() string {
 		default:
 			s.WriteString(common.TextGrey.Render("No open pull requests."))
 		}
-		s.WriteString("\n\n")
-		s.WriteString(m.buildFooter())
 		return s.String()
 	}
 
@@ -180,9 +180,6 @@ func (m *Model) View() string {
 		s.WriteString("\n")
 		s.WriteString(lipgloss.NewStyle().Foreground(common.SubtleRed).Render("Refresh error: " + m.LoadError))
 	}
-
-	s.WriteString("\n\n")
-	s.WriteString(m.buildFooter())
 
 	return s.String()
 }
